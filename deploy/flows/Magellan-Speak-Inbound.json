@@ -1,0 +1,136 @@
+{
+  "Name": "Magellan-Speak-Inbound",
+  "Type": "CONTACT_FLOW",
+  "Description": "Inbound MessageParticipant once",
+  "Content": {
+    "Version": "2019-10-30",
+    "StartAction": "e86d8cbf-197a-4583-8f38-5f4b298aa8dd",
+    "Metadata": {
+      "entryPointPosition": {
+        "x": 40,
+        "y": 40
+      },
+      "ActionMetadata": {},
+      "Annotations": []
+    },
+    "Actions": [
+      {
+        "Identifier": "e86d8cbf-197a-4583-8f38-5f4b298aa8dd",
+        "Type": "UpdateFlowLoggingBehavior",
+        "Parameters": {
+          "FlowLoggingBehavior": "Enabled"
+        },
+        "Transitions": {
+          "NextAction": "9dd6b00d-3b00-4b2e-85b1-8b95bdeb0dcb"
+        }
+      },
+      {
+        "Identifier": "9dd6b00d-3b00-4b2e-85b1-8b95bdeb0dcb",
+        "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+        "Parameters": {
+          "VoiceBehavior": {
+            "VoiceRecordingBehavior": {
+              "RecordedParticipants": [
+                "Agent",
+                "Customer"
+              ],
+              "IVRRecordingBehavior": "Enabled"
+            },
+            "VoiceAnalyticsBehavior": {
+              "Enabled": "True",
+              "AnalyticsLanguage": "en-US",
+              "AnalyticsModes": [
+                "RealTime",
+                "AutomatedInteraction"
+              ],
+              "ConversationalAnalyticsRedactionConfiguration": {
+                "Enabled": "False"
+              },
+              "SentimentConfiguration": {
+                "Enabled": "True"
+              },
+              "SummaryConfiguration": {
+                "SummaryModes": [
+                  "PostContact",
+                  "AutomatedInteraction"
+                ]
+              }
+            }
+          }
+        },
+        "Transitions": {
+          "NextAction": "b806a40d-96a6-4c2b-951e-67c18eb86708",
+          "Errors": [
+            {
+              "NextAction": "b806a40d-96a6-4c2b-951e-67c18eb86708",
+              "ErrorType": "NoMatchingError"
+            },
+            {
+              "NextAction": "0897c10f-ac85-468d-8877-46ba930879ba",
+              "ErrorType": "ChannelMismatch"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "b806a40d-96a6-4c2b-951e-67c18eb86708",
+        "Type": "UpdateContactAttributes",
+        "Parameters": {
+          "Attributes": {
+            "magellanSayPhrase": "reservations",
+            "magellanPendingSay": "1"
+          },
+          "TargetContact": "Current"
+        },
+        "Transitions": {
+          "NextAction": "ead2e375-918b-4f89-83bb-62dadfa2d691",
+          "Errors": [
+            {
+              "NextAction": "ead2e375-918b-4f89-83bb-62dadfa2d691",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "ead2e375-918b-4f89-83bb-62dadfa2d691",
+        "Type": "UpdateContactTextToSpeechVoice",
+        "Parameters": {
+          "TextToSpeechVoice": "Joanna",
+          "TextToSpeechEngine": "Neural"
+        },
+        "Transitions": {
+          "NextAction": "8fd5352f-cb36-4973-a724-5cc7d4673ef6",
+          "Errors": [
+            {
+              "NextAction": "8fd5352f-cb36-4973-a724-5cc7d4673ef6",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "8fd5352f-cb36-4973-a724-5cc7d4673ef6",
+        "Type": "MessageParticipant",
+        "Parameters": {
+          "Text": "$.Attributes.magellanSayPhrase"
+        },
+        "Transitions": {
+          "NextAction": "0897c10f-ac85-468d-8877-46ba930879ba",
+          "Errors": [
+            {
+              "NextAction": "0897c10f-ac85-468d-8877-46ba930879ba",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "0897c10f-ac85-468d-8877-46ba930879ba",
+        "Type": "DisconnectParticipant",
+        "Parameters": {},
+        "Transitions": {}
+      }
+    ]
+  }
+}

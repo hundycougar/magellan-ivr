@@ -1,0 +1,95 @@
+{
+  "Name": "Magellan-Speak-QueueTransfer",
+  "Type": "QUEUE_TRANSFER",
+  "Description": "Queue transfer helper",
+  "Content": {
+    "Version": "2019-10-30",
+    "StartAction": "1325c0ab-8c14-443e-bd6d-1d058ab7f218",
+    "Metadata": {
+      "entryPointPosition": {
+        "x": 40,
+        "y": 40
+      },
+      "ActionMetadata": {},
+      "Annotations": []
+    },
+    "Actions": [
+      {
+        "Identifier": "1325c0ab-8c14-443e-bd6d-1d058ab7f218",
+        "Type": "UpdateFlowLoggingBehavior",
+        "Parameters": {
+          "FlowLoggingBehavior": "Enabled"
+        },
+        "Transitions": {
+          "NextAction": "799ab96f-ac5d-4291-9eae-c59b29211c4e"
+        }
+      },
+      {
+        "Identifier": "799ab96f-ac5d-4291-9eae-c59b29211c4e",
+        "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+        "Parameters": {
+          "VoiceBehavior": {
+            "VoiceRecordingBehavior": {
+              "RecordedParticipants": [
+                "Agent",
+                "Customer"
+              ],
+              "IVRRecordingBehavior": "Enabled"
+            },
+            "VoiceAnalyticsBehavior": {
+              "Enabled": "False"
+            }
+          }
+        },
+        "Transitions": {
+          "NextAction": "7e4212a2-f459-4a95-a804-bd43494bca8f",
+          "Errors": [
+            {
+              "NextAction": "7e4212a2-f459-4a95-a804-bd43494bca8f",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "7e4212a2-f459-4a95-a804-bd43494bca8f",
+        "Type": "UpdateContactTextToSpeechVoice",
+        "Parameters": {
+          "TextToSpeechVoice": "Joanna",
+          "TextToSpeechEngine": "Neural"
+        },
+        "Transitions": {
+          "NextAction": "08a394b3-b450-43bc-9bfb-69ef8d93be7b",
+          "Errors": [
+            {
+              "NextAction": "08a394b3-b450-43bc-9bfb-69ef8d93be7b",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "08a394b3-b450-43bc-9bfb-69ef8d93be7b",
+        "Type": "MessageParticipant",
+        "Parameters": {
+          "Text": "Please hold for Magellan."
+        },
+        "Transitions": {
+          "NextAction": "d2499cec-592f-4e0a-92cb-28a91498c2d6",
+          "Errors": [
+            {
+              "NextAction": "d2499cec-592f-4e0a-92cb-28a91498c2d6",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "d2499cec-592f-4e0a-92cb-28a91498c2d6",
+        "Type": "EndFlowExecution",
+        "Parameters": {},
+        "Transitions": {}
+      }
+    ]
+  }
+}

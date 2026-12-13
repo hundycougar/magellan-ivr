@@ -1,0 +1,148 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Magellan IVR runtime IAM (+ optional artifacts bucket). Connect flows/queues are upserted by deploy scripts.
+
+Parameters:
+  Prefix:
+    Type: String
+    Default: Magellan
+    Description: Naming prefix for Magellan resources
+  InstanceId:
+    Type: String
+    Description: Amazon Connect instance id (UUID)
+  InstanceAlias:
+    Type: String
+    Default: your-alias
+  CreateArtifactsBucket:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+
+Conditions:
+  WantBucket: !Equals [!Ref CreateArtifactsBucket, "true"]
+
+Resources:
+  MagellanRuntimeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${Prefix}-MagellanRuntimeRole"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+                - ec2.amazonaws.com
+            Action: sts:AssumeRole
+          - Effect: Allow
+            Principal:
+              AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                iam:ResourceTag/magellan:prefix: !Ref Prefix
+      Tags:
+        - Key: magellan:prefix
+          Value: !Ref Prefix
+
+  MagellanRuntimePolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: !Sub "${Prefix}-MagellanRuntimePolicy"
+      Roles: [!Ref MagellanRuntimeRole]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: Connect
+            Effect: Allow
+            Action:
+              - connect:StartOutboundVoiceContact
+              - connect:StopContact
+              - connect:DescribeContact
+              - connect:GetContactAttributes
+              - connect:UpdateContactAttributes
+              - connect:ListContactFlows
+              - connect:DescribeContactFlow
+              - connect:ListQueues
+              - connect:DescribeQueue
+              - connect:ListPhoneNumbersV2
+              - connect:DescribePhoneNumber
+              - connect:ListInstances
+              - connect:DescribeInstance
+            Resource: "*"
+          - Sid: KvsTranscribe
+            Effect: Allow
+            Action:
+              - kinesisvideo:DescribeStream
+              - kinesisvideo:GetDataEndpoint
+              - kinesisvideo:GetMedia
+              - kinesisvideo:ListFragments
+              - kinesisvideo:GetMediaForFragmentList
+              - transcribe:StartStreamTranscription
+              - transcribe:StartStreamTranscriptionWebSocket
+            Resource: "*"
+          - Sid: Bedrock
+            Effect: Allow
+            Action:
+              - bedrock:InvokeModel
+              - bedrock:InvokeModelWithResponseStream
+            Resource: "*"
+          - Sid: Polly
+            Effect: Allow
+            Action:
+              - polly:SynthesizeSpeech
+            Resource: "*"
+          - Sid: Logs
+            Effect: Allow
+            Action:
+              - logs:CreateLogGroup
+              - logs:CreateLogStream
+              - logs:PutLogEvents
+            Resource: "*"
+
+  MagellanArtifactsBucket:
+    Type: AWS::S3::Bucket
+    Condition: WantBucket
+    Properties:
+      BucketName: !Sub "${Prefix}-magellan-artifacts-${AWS::AccountId}-${AWS::Region}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: magellan:prefix
+          Value: !Ref Prefix
+
+  ParamInstanceId:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub "/magellan/${Prefix}/connect-instance-id"
+      Type: String
+      Value: !Ref InstanceId
+      Tags:
+        magellan:prefix: !Ref Prefix
+
+  ParamInstanceAlias:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub "/magellan/${Prefix}/connect-instance-alias"
+      Type: String
+      Value: !Ref InstanceAlias
+      Tags:
+        magellan:prefix: !Ref Prefix
+
+Outputs:
+  RuntimeRoleArn:
+    Value: !GetAtt MagellanRuntimeRole.Arn
+  ArtifactsBucketName:
+    Condition: WantBucket
+    Value: !Ref MagellanArtifactsBucket
+  Prefix:
+    Value: !Ref Prefix
+  InstanceId:
+    Value: !Ref InstanceId

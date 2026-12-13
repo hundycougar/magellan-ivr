@@ -1,0 +1,261 @@
+{
+  "Name": "Magellan-Speak-Outbound",
+  "Type": "CONTACT_FLOW",
+  "Description": "SOVC outbound MessageParticipant loop",
+  "Content": {
+    "Version": "2019-10-30",
+    "StartAction": "383daf62-2dac-4a71-80a0-b5ed062a0d04",
+    "Metadata": {
+      "entryPointPosition": {
+        "x": 40,
+        "y": 40
+      },
+      "ActionMetadata": {},
+      "Annotations": []
+    },
+    "Actions": [
+      {
+        "Identifier": "383daf62-2dac-4a71-80a0-b5ed062a0d04",
+        "Type": "UpdateFlowLoggingBehavior",
+        "Parameters": {
+          "FlowLoggingBehavior": "Enabled"
+        },
+        "Transitions": {
+          "NextAction": "bae1568d-0073-486f-aba2-c4825ce7180f"
+        }
+      },
+      {
+        "Identifier": "bae1568d-0073-486f-aba2-c4825ce7180f",
+        "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+        "Parameters": {
+          "VoiceBehavior": {
+            "VoiceRecordingBehavior": {
+              "RecordedParticipants": [
+                "Agent",
+                "Customer"
+              ],
+              "IVRRecordingBehavior": "Enabled"
+            },
+            "VoiceAnalyticsBehavior": {
+              "Enabled": "True",
+              "AnalyticsLanguage": "en-US",
+              "AnalyticsModes": [
+                "RealTime",
+                "AutomatedInteraction"
+              ],
+              "ConversationalAnalyticsRedactionConfiguration": {
+                "Enabled": "False"
+              },
+              "SentimentConfiguration": {
+                "Enabled": "True"
+              },
+              "SummaryConfiguration": {
+                "SummaryModes": [
+                  "PostContact",
+                  "AutomatedInteraction"
+                ]
+              }
+            }
+          }
+        },
+        "Transitions": {
+          "NextAction": "9fa20c1f-86d4-44ca-8614-dbba01853eeb",
+          "Errors": [
+            {
+              "NextAction": "9fa20c1f-86d4-44ca-8614-dbba01853eeb",
+              "ErrorType": "NoMatchingError"
+            },
+            {
+              "NextAction": "6c75a91d-786e-49c3-9c65-a6c402545b9c",
+              "ErrorType": "ChannelMismatch"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "9fa20c1f-86d4-44ca-8614-dbba01853eeb",
+        "Type": "UpdateContactMediaStreamingBehavior",
+        "Parameters": {
+          "MediaStreamingState": "Enabled",
+          "MediaStreamType": "Audio",
+          "Participants": [
+            {
+              "ParticipantType": "Customer",
+              "MediaDirections": [
+                "From"
+              ]
+            }
+          ]
+        },
+        "Transitions": {
+          "NextAction": "eb4117e2-f5e2-4980-89ec-4259a17bd7d9",
+          "Errors": [
+            {
+              "NextAction": "eb4117e2-f5e2-4980-89ec-4259a17bd7d9",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "eb4117e2-f5e2-4980-89ec-4259a17bd7d9",
+        "Type": "UpdateContactAttributes",
+        "Parameters": {
+          "Attributes": {
+            "magellanMediaStreamArn": "$.MediaStreams.Customer.Audio.StreamARN",
+            "magellanMediaStartFragment": "$.MediaStreams.Customer.Audio.StartFragmentNumber"
+          },
+          "TargetContact": "Current"
+        },
+        "Transitions": {
+          "NextAction": "391ba75a-a626-46a5-b40a-afdd9977cdcf",
+          "Errors": [
+            {
+              "NextAction": "391ba75a-a626-46a5-b40a-afdd9977cdcf",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "391ba75a-a626-46a5-b40a-afdd9977cdcf",
+        "Type": "UpdateContactTextToSpeechVoice",
+        "Parameters": {
+          "TextToSpeechVoice": "Joanna",
+          "TextToSpeechEngine": "Neural"
+        },
+        "Transitions": {
+          "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+          "Errors": [
+            {
+              "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+        "Type": "Compare",
+        "Parameters": {
+          "ComparisonValue": "$.Attributes.magellanHangup"
+        },
+        "Transitions": {
+          "NextAction": "ab38b523-eb30-4760-a327-59088e5f1207",
+          "Errors": [
+            {
+              "NextAction": "ab38b523-eb30-4760-a327-59088e5f1207",
+              "ErrorType": "NoMatchingCondition"
+            }
+          ],
+          "Conditions": [
+            {
+              "NextAction": "6c75a91d-786e-49c3-9c65-a6c402545b9c",
+              "Condition": {
+                "Operator": "Equals",
+                "Operands": [
+                  "1"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "ab38b523-eb30-4760-a327-59088e5f1207",
+        "Type": "Compare",
+        "Parameters": {
+          "ComparisonValue": "$.Attributes.magellanPendingSay"
+        },
+        "Transitions": {
+          "NextAction": "14bda066-f804-4b77-a878-87ca554532e9",
+          "Errors": [
+            {
+              "NextAction": "14bda066-f804-4b77-a878-87ca554532e9",
+              "ErrorType": "NoMatchingCondition"
+            }
+          ],
+          "Conditions": [
+            {
+              "NextAction": "57925d24-5ede-4c0a-bf51-b73b7628aac9",
+              "Condition": {
+                "Operator": "Equals",
+                "Operands": [
+                  "1"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "57925d24-5ede-4c0a-bf51-b73b7628aac9",
+        "Type": "MessageParticipant",
+        "Parameters": {
+          "Text": "$.Attributes.magellanSayPhrase"
+        },
+        "Transitions": {
+          "NextAction": "bd745a08-0e13-402a-afa0-4e06e641398f",
+          "Errors": [
+            {
+              "NextAction": "bd745a08-0e13-402a-afa0-4e06e641398f",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "bd745a08-0e13-402a-afa0-4e06e641398f",
+        "Type": "UpdateContactAttributes",
+        "Parameters": {
+          "Attributes": {
+            "magellanPendingSay": "0"
+          },
+          "TargetContact": "Current"
+        },
+        "Transitions": {
+          "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+          "Errors": [
+            {
+              "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+              "ErrorType": "NoMatchingError"
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "14bda066-f804-4b77-a878-87ca554532e9",
+        "Type": "Wait",
+        "Parameters": {
+          "TimeLimitSeconds": "2"
+        },
+        "Transitions": {
+          "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+          "Errors": [
+            {
+              "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+              "ErrorType": "NoMatchingError"
+            }
+          ],
+          "Conditions": [
+            {
+              "NextAction": "659d8a4d-21ae-4314-bffc-602e9548fe42",
+              "Condition": {
+                "Operator": "Equals",
+                "Operands": [
+                  "WaitCompleted"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "Identifier": "6c75a91d-786e-49c3-9c65-a6c402545b9c",
+        "Type": "DisconnectParticipant",
+        "Parameters": {},
+        "Transitions": {}
+      }
+    ]
+  }
+}

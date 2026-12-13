@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magellan Streams CCP</title>
+    <style>
+      :root {
+        font-family: "Source Sans 3", system-ui, sans-serif;
+        color: #102a43;
+        background: #f0f4f8;
+      }
+      body {
+        margin: 1rem auto;
+        max-width: 960px;
+        padding: 0 1rem 2rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+      }
+      .lede {
+        color: #486581;
+        margin-top: 0;
+      }
+      #ccp {
+        width: 320px;
+        height: 480px;
+        border: 1px solid #bcccdc;
+        background: #fff;
+      }
+      #log {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+        background: #102a43;
+        color: #d9e2ec;
+        padding: 0.75rem;
+        max-height: 260px;
+        overflow: auto;
+      }
+      #status {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        padding: 0.4rem 0.6rem;
+        background: #d9e2ec;
+        border: 1px solid #bcccdc;
+        margin: 0.75rem 0;
+      }
+      label {
+        display: block;
+        margin-top: 0.75rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      input {
+        width: min(520px, 100%);
+        padding: 0.45rem 0.55rem;
+        border: 1px solid #bcccdc;
+      }
+      button {
+        margin-top: 0.85rem;
+        padding: 0.5rem 0.9rem;
+        background: #0a6c74;
+        color: #fff;
+        border: 1px solid #044e54;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 1.25rem;
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.85em;
+      }
+      .hint {
+        font-size: 0.85rem;
+        color: #486581;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Magellan · Streams desktop</h1>
+    <p class="lede">
+      Connect instance <strong>your-alias</strong> (us-east-1). CCP path
+      <code>https://your-alias.my.connect.aws/ccp-v2/</code>. Dial, early media,
+      <code>sendDigits</code>, hangup over the Magellan bridge.
+    </p>
+
+    <label for="ccpUrl">CCP URL</label>
+    <input id="ccpUrl" />
+
+    <label for="bridgeUrl">Bridge WebSocket</label>
+    <input id="bridgeUrl" />
+
+    <label for="gapMs">Default tone gap after sendDigits (ms)</label>
+    <input id="gapMs" type="number" min="0" step="50" />
+    <p class="hint">
+      Overridden per command by <code>gapAfterMs</code> from the server
+      (<code>MAGELLAN_TONE_GAP_AFTER_MS</code>). Prefer one digit at a time until
+      smoke-tested.
+    </p>
+
+    <p class="hint">
+      Approved origin to add on your-alias:
+      <code id="originHint">http://localhost:5174</code>
+    </p>
+
+    <p>
+      <button id="connectBtn" type="button">Connect CCP + bridge</button>
+    </p>
+
+    <div id="status">idle</div>
+
+    <div class="grid">
+      <div>
+        <h2>CCP</h2>
+        <div id="ccp"></div>
+      </div>
+      <div>
+        <h2>Log</h2>
+        <div id="log"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

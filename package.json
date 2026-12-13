@@ -1,0 +1,20 @@
+{
+  "name": "magellan-ivr",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Amazon Connect IVR dialer and mapper",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint --if-present",
+    "typecheck": "pnpm -r run typecheck",
+    "dev": "pnpm --filter @magellan/server dev",
+    "dev:web": "pnpm --filter @magellan/web dev",
+    "dev:all": "pnpm --parallel --filter @magellan/server --filter @magellan/web dev",
+    "sim:demo": "pnpm --filter @magellan/server sim:demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "rootId": "root",
+  "nodes": {
+    "root": {
+      "id": "root",
+      "prompt": "Welcome to Magellan demo bank. Press 1 for account balance. Press 2 for transfers. Press 3 for spoken help. Press 0 to speak to an agent.",
+      "promptType": "dtmf",
+      "terminal": false,
+      "transitions": {
+        "1": "balance",
+        "2": "transfers",
+        "3": "speech_menu",
+        "0": "agent"
+      }
+    },
+    "speech_menu": {
+      "id": "speech_menu",
+      "prompt": "Please say billing or say support. You can also say cancel to hang up.",
+      "promptType": "speech",
+      "terminal": false,
+      "transitions": {
+        "billing": "billing_speech",
+        "say:billing": "billing_speech",
+        "support": "support_speech",
+        "say:support": "support_speech",
+        "cancel": "goodbye",
+        "say:cancel": "goodbye"
+      }
+    },
+    "billing_speech": {
+      "id": "billing_speech",
+      "prompt": "Billing department. Your last invoice is paid. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "support_speech": {
+      "id": "support_speech",
+      "prompt": "Support department. A technician will call you back. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "balance": {
+      "id": "balance",
+      "prompt": "Your account balance is one thousand two hundred dollars. Press 1 to hear it again. Press 9 to return to the main menu. Press pound to end the call.",
+      "promptType": "dtmf",
+      "terminal": false,
+      "transitions": {
+        "1": "balance",
+        "9": "root",
+        "#": "goodbye"
+      }
+    },
+    "transfers": {
+      "id": "transfers",
+      "prompt": "Transfer menu. Press 1 for domestic. Press 2 for international. Press 9 for main menu.",
+      "promptType": "dtmf",
+      "terminal": false,
+      "transitions": {
+        "1": "domestic",
+        "2": "international",
+        "9": "root"
+      }
+    },
+    "domestic": {
+      "id": "domestic",
+      "prompt": "Domestic transfers are temporarily unavailable. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "international": {
+      "id": "international",
+      "prompt": "International transfers require additional verification. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "agent": {
+      "id": "agent",
+      "prompt": "Connecting you to an agent. Please hold. This path is terminal for the demo.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "goodbye": {
+      "id": "goodbye",
+      "prompt": "Thank you for calling. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "invalid": {
+      "id": "invalid",
+      "prompt": "Invalid selection. Returning to the previous menu is not modeled; saying goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    }
+  }
+}

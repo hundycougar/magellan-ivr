@@ -1,0 +1,38 @@
+{
+  "rootId": "root",
+  "nodes": {
+    "root": {
+      "id": "root",
+      "prompt": "Please say billing or say support.",
+      "promptType": "speech",
+      "terminal": false,
+      "transitions": {
+        "billing": "billing",
+        "say:billing": "billing",
+        "support": "support",
+        "say:support": "support"
+      }
+    },
+    "billing": {
+      "id": "billing",
+      "prompt": "Billing. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "support": {
+      "id": "support",
+      "prompt": "Support. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    },
+    "invalid": {
+      "id": "invalid",
+      "prompt": "Invalid. Goodbye.",
+      "promptType": "terminal",
+      "terminal": true,
+      "transitions": {}
+    }
+  }
+}

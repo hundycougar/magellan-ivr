@@ -1,0 +1,26 @@
+{
+  "description": "Word-by-word Transcribe growth for Covered California IVR greeting (partials + occasional finals)",
+  "promptSilenceMs": 400,
+  "promptMinMs": 50,
+  "segments": [
+    { "text": "Thank", "isPartial": true, "atMs": 100 },
+    { "text": "Thank you", "isPartial": true, "atMs": 200 },
+    { "text": "Thank you for", "isPartial": true, "atMs": 300 },
+    { "text": "Thank you for calling", "isPartial": true, "atMs": 400 },
+    { "text": "Thank you for calling Covered", "isPartial": true, "atMs": 500 },
+    { "text": "Thank you for calling Covered California", "isPartial": false, "atMs": 600 },
+    { "text": "Thank you for calling Covered California. If", "isPartial": true, "atMs": 700 },
+    { "text": "Thank you for calling Covered California. If this", "isPartial": true, "atMs": 800 },
+    { "text": "Thank you for calling Covered California. If this is", "isPartial": true, "atMs": 900 },
+    { "text": "Thank you for calling Covered California. If this is a", "isPartial": true, "atMs": 1000 },
+    { "text": "Thank you for calling Covered California. If this is a medical", "isPartial": true, "atMs": 1100 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency", "isPartial": false, "atMs": 1200 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency please", "isPartial": true, "atMs": 1300 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency please hang", "isPartial": true, "atMs": 1400 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency please hang up", "isPartial": true, "atMs": 1500 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency please hang up and", "isPartial": true, "atMs": 1600 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency please hang up and dial", "isPartial": true, "atMs": 1700 },
+    { "text": "Thank you for calling Covered California. If this is a medical emergency please hang up and dial 911. Press 1 for English. Press 2 for Spanish.", "isPartial": false, "atMs": 1900 }
+  ],
+  "silenceTicksMs": [2000, 2200, 2400]
+}

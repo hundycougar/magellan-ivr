@@ -1,0 +1,37 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.local
+*.log
+.DS_Store
+data/runs/
+data/artifacts/
+!data/.gitkeep
+.turbo/
+*.tsbuildinfo
+.vite/
+packages/web/dist/
+packages/streams-ccp/dist/
+data/demo-run/
+data/real-test/
+data/real-test-bedrock/
+
+# Local run store / artifacts
+packages/server/data/
+
+# Local ACXD deploy scratch (SDK + key never committed via .env.local)
+scripts/acxd/
+
+# Never ship run data / recordings / transcripts
+data/**
+!data/.gitignore
+docs/backups/**
+!docs/backups/README.md
+
+# Local secrets / operator notes
+.env.*
+!.env.example
+*.pem
+credentials
